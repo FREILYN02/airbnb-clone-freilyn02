@@ -38,7 +38,7 @@ export default function PhotoGallery({ images, title }: PhotoGalleryProps) {
         src={images[currentIndex]}
         alt={title}
         fill
-        sizes="100vw"
+        sizes="(max-width: 768px) 100vw, 896px"
         placeholder="blur"
         blurDataURL={BLUR_DATA_URL}
         className="object-cover"

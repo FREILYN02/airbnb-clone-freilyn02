@@ -9,8 +9,8 @@ export const mockListings: Listing[] = [
     rating: 4.92,
     category: "Beach",
     images: [
-      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=500",
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500"
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500",
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500"
     ],
     hostName: "Carlos",
     location: "Punta Cana, Dominican Republic",
@@ -71,8 +71,8 @@ export const mockListings: Listing[] = [
     rating: 4.95,
     category: "Lake",
     images: [
-      "https://images.unsplash.com/photo-1464146072230-91cabc968266?w=500",
-      "https://images.unsplash.com/photo-1449844908441-8829872d2607?w=500"
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500",
+      "https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=500"
     ],
     hostName: "Avery",
     location: "Lake Tahoe, California",

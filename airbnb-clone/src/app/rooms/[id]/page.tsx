@@ -8,26 +8,34 @@ import { mockListings } from "@/types/listingData";
 import Navbar from "../../../components/Navbar";
 import PhotoGallery from "../../../components/PhotoGallery";
 import BookingCard from "../../../components/BookingCard";
+import AmenitiesList from "../../../components/AmenitiesList";
 
 export default function RoomDetailPage() {
   const { id } = useParams();
+  const roomId = Array.isArray(id) ? id[0] : id;
   const [room, setRoom] = useState<Listing | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
+    if (!roomId) {
+      setRoom(null);
+      setIsLoading(false);
+      return;
+    }
+
     const timer = setTimeout(() => {
-      const foundRoom = mockListings.find((item) => item.id === id);
+      const foundRoom = mockListings.find((item) => item.id === roomId);
       setRoom(foundRoom || null);
       setIsLoading(false);
     }, 1500);
 
     return () => clearTimeout(timer);
-  }, [id]);
+  }, [roomId]);
 
   if (isLoading) {
     return (
       <div className="min-h-screen flex justify-center items-center bg-white text-gray-900">
-        <p className="text-gray-500 animate-pulse text-lg">Loading room details...</p>
+        <p className="text-gray-500 animate-pulse text-lg">Cargando detalles de la habitacion...</p>
       </div>
     );
   }
@@ -44,10 +52,9 @@ export default function RoomDetailPage() {
   return (
     <main className="min-h-screen bg-white text-gray-900">
       <Navbar />
-
       <section className="p-4 md:p-8 max-w-4xl mx-auto">
         <Link href="/catalog" className="text-sm text-gray-600 hover:text-rose-500 mb-6 inline-block">
-          Back to catalog
+          Volver al catalogo
         </Link>
 
         <h1 className="text-3xl font-bold mb-2">{room.title}</h1>
@@ -63,16 +70,7 @@ export default function RoomDetailPage() {
               <p className="text-gray-600 leading-relaxed">{room.description}</p>
             </div>
 
-            <div>
-              <h3 className="text-lg font-bold mb-3">Amenities</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {room.amenities.map((amenity) => (
-                  <div key={amenity} className="rounded-xl border border-gray-200 p-3 text-sm text-gray-700 bg-gray-50">
-                    {amenity}
-                  </div>
-                ))}
-              </div>
-            </div>
+            <AmenitiesList amenities={room.amenities} />
           </div>
 
           <BookingCard price={room.price} maxGuests={room.maxGuests} />

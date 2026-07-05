@@ -11,11 +11,11 @@ interface ListingCardProps {
 
 export default function ListingCard({ item }: ListingCardProps) {
   const coverImage =
-    item.images[0] || "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=500";
+    item.images[0] || "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500";
 
   return (
     <Link href={`/rooms/${item.id}`} className="block">
-      <div className="border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition p-3 cursor-pointer bg-white">
+      <div className="relative z-0 border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition p-3 pb-4 cursor-pointer bg-white">
         <div className="w-full h-48 bg-gray-200 rounded-lg overflow-hidden relative">
           <Image
             src={coverImage}
@@ -34,7 +34,7 @@ export default function ListingCard({ item }: ListingCardProps) {
             <span className="text-sm text-gray-600">★ {item.rating}</span>
           </div>
           <p className="text-sm text-gray-500 truncate">{item.description}</p>
-          <p className="text-sm mt-1">
+          <p className="relative z-10 mt-2 pl-12 sm:pl-0 text-sm leading-6">
             <span className="font-semibold">${item.price}</span> night
           </p>
         </div>

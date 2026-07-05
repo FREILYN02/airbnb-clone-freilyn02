@@ -1,19 +1,22 @@
-# Project Context: Airbnb UI Clone
+# Development Instructions - Airbnb UI Clone
 
-## 1. Page Descriptions
-* **Home (`/`):** The landing page featuring a top navigation bar (with a real-time interactive search input), a horizontal categories filter bar, and a responsive grid displaying property listing cards.
-* **Catalog (`/catalog`):** The search results view showing the total count of available accommodations, a sorting control to arrange listings by price (Ascending/Descending), a reusable grid of listing cards, and a dedicated placeholder area for a map display.
-* **Room Detail (`/rooms/[id]`):** A detailed view for a specific property. It features an interactive photo gallery with previous/next navigation buttons, a header with ratings and location details, host information, an amenities grid, and a booking card with a guest counter.
+Act as an expert developer in Next.js, React, and TypeScript. When generating, modifying, or suggesting code for this project, you must strictly adhere to the following architectural and implementation rules:
 
-## 2. Main Components Identified
-* `Navbar`: The top header containing the brand logo and the user menu dropdown/icons.
-* `SearchBar`: An interactive text input used to filter property listings in real time.
-* `CategoryFilter`: A horizontal scrolling row with icons and labels to switch between accommodation types.
-* `ListingCard`: A reusable card component (shared across Home and Catalog views) displaying a photo placeholder, title, price per night, and star rating.
-* `SortControl`: A dropdown or selector on the catalog page to sort results by price.
-* `MapPlaceholder`: A styled gray box simulating the map layout on desktop and mobile.
-* `PhotoGallery`: An interactive image carousel at the top of the room detail page.
-* `BookingCard`: A reservation widget featuring guest increment/decrement controls (with min/max validation) and a Call-To-Action button.
+## 1. File Line Limit (Strict Modularization)
+* **Strict Rule:** No component file (`.tsx`) or page file may exceed **80 lines of code**.
+* If a component grows beyond this limit, you must modularize it immediately by extracting sub-components or logic into separate files inside `src/components/` (as successfully done with `AmenitiesList.tsx`).
 
-## 3. Target User and Objectives
-The target user is a frequent or leisure traveler looking to find and book vacation rentals efficiently from a mobile device. The primary objective is to enable them to browse properties by categories, filter accommodations via instant search keywords, compare pricing through sorting controls, and thoroughly evaluate a room's details (including photos, amenities, and capacity) to make a confident booking decision.
+## 2. Routing and Navigation
+* The use of standard HTML anchor tags (`<a>`) for internal navigation is **strictly forbidden**.
+* Always use the `<Link>` component from `next/link` to ensure client-side navigation and prevent full page reloads.
+
+## 3. State Management with `useState` and `useEffect`
+* **UI State Only:** Use `useState` exclusively for local interface states (e.g., search queries, selected categories, active photo indices, guest counters, sorting options, and loading flags).
+* **Derived States:** Do not duplicate state values. Compute filtered or sorted lists directly during the render phase by combining the base data from `listingData.ts` with the current UI states (do not synchronize them inside a `useEffect`).
+* **Functional Setters:** When the next state value depends on the previous one (such as guest counters), always use functional state updates:
+  - `setGuests((prev) => Math.min(MAX_GUESTS, prev + 1))`
+  - `setGuests((prev) => Math.max(MIN_GUESTS, prev - 1))`
+
+## 4. Current Application Routing Structure
+* Main Catalog/Search View: `src/app/catalog/page.tsx`
+* Room Detail View: `src/app/rooms/[id]/page.tsx`
